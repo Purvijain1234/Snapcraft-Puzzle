@@ -58,8 +58,8 @@ body{
   background:radial-gradient(circle at 15% 10%, var(--bg-accent) 0%, var(--bg) 55%);
   color:var(--ink);
   font:14px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;
-  display:flex;
-  justify-content:center;
+  display:block;
+  overflow-x:hidden;
   overscroll-behavior-y:contain;
 }
 body.dropping::after{
@@ -80,6 +80,7 @@ body.dropping::after{
 .app{
   width:100%;
   max-width:1360px;
+  margin:0 auto;
   height:100dvh;
   padding:12px 14px;
   display:grid;
@@ -93,6 +94,7 @@ body.dropping::after{
 /* Small Nav Header */
 .navbar{
   grid-area:nav;
+  min-width:0;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -153,6 +155,7 @@ h1{
   display:flex;
   flex-direction:column;
   gap:10px;
+  min-width:0;
   min-height:0;
   overflow-y:auto;
   padding-right:2px;
@@ -161,11 +164,13 @@ h1{
   display:flex;
   flex-direction:column;
   gap:10px;
+  min-width:0;
 }
 .subtitle{margin:0;padding:0 2px;color:var(--muted);font-size:.82rem}
 
 /* Panel Cards */
 .panel{
+  min-width:0;
   background:var(--card);
   border:1px solid var(--line);
   border-radius:18px;
@@ -179,7 +184,7 @@ h1{
 }
 
 /* Gallery Strip */
-.gallery-row{display:flex;align-items:center;gap:8px}
+.gallery-row{display:flex;align-items:center;gap:8px;min-width:0}
 .upload-tile{
   flex:none;width:64px;height:64px;border-radius:12px;
   border:2px dashed var(--accent);background:var(--surface);
@@ -190,7 +195,7 @@ h1{
 }
 .upload-tile:hover{transform:translateY(-2px);background:rgba(108,71,255,.1)}
 .upload-tile span.plus{font-size:1.25rem;line-height:1}
-#gallery{display:flex;gap:8px;overflow-x:auto;padding:2px;flex:1}
+#gallery{display:flex;gap:8px;overflow-x:auto;padding:2px;flex:1;min-width:0}
 #gallery img{
   width:64px;height:64px;object-fit:cover;border-radius:12px;
   cursor:pointer;border:3px solid transparent;flex:none;
@@ -341,17 +346,36 @@ footer{
     min-height:100dvh;
     max-width:680px;
     padding:16px 14px 28px;
-    grid-template-columns:1fr;
+    grid-template-columns:minmax(0,1fr);
     grid-template-rows:auto auto auto auto;
     grid-template-areas:"nav" "side" "stage" "foot";
     gap:16px;
     overflow:visible;
   }
+  .navbar{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    padding:12px 14px;
+  }
+  .nav-actions{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  .nav-btn{
+    width:100%;
+    justify-content:center;
+  }
+  .setup-toggle{
+    display:inline-flex;
+    grid-column:1 / -1;
+  }
   .sidebar,.setup-cards{overflow:visible;padding-right:0;gap:14px}
   .subtitle{padding:2px 4px}
   .panel{padding:15px}
   .section-label{margin-bottom:10px}
-  .setup-toggle{display:inline-flex}
   .setup-cards.collapsed{display:none}
   .hud{margin-bottom:12px}
   #msg{margin-top:10px}
@@ -367,10 +391,11 @@ footer{
 /* Small Phones */
 @media(max-width:480px){
   .app{padding:14px 12px 26px;gap:14px}
-  .navbar{padding:9px 12px;border-radius:14px;gap:8px}
+  .navbar{padding:11px 12px;border-radius:14px;gap:9px}
   .brand-mark{width:28px;height:28px;border-radius:8px}
   .nav-tag{display:none}
-  .nav-btn{padding:6px 10px;font-size:.75rem}
+  .nav-actions{gap:8px}
+  .nav-btn{padding:7px 10px;font-size:.78rem}
   .panel{padding:14px;border-radius:16px}
   .subtitle{font-size:.82rem;line-height:1.45}
   .gallery-row{gap:10px}
@@ -401,7 +426,18 @@ footer{
     gap:6px 10px;
     overflow:hidden;
   }
-  .navbar{padding:6px 10px}
+  .navbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:6px 10px;
+  }
+  .nav-actions{
+    width:auto;
+    display:flex;
+    gap:6px;
+  }
+  .nav-btn{width:auto}
   .sidebar{overflow-y:auto;padding-right:2px}
   .setup-toggle{display:none}
   .setup-cards.collapsed{display:flex}
